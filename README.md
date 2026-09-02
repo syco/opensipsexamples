@@ -1,5 +1,7 @@
 # Opensips 
 
+Browsable version of this collection: **https://altanai.github.io/opensipsexamples/**
+
 "multi-functional, multi-purpose signaling SIP server used by carriers, telecoms or ITSPs for solutions like Class4/5 Residential Platforms, Trunking / Wholesale, Enterprise / Virtual PBX Solutions, Session Border Controllers, Application Servers, Front-End Load Balancers, IMS Platforms, Call Centers, and many others" - opensips.org
 
 Opensips introduction , Installation and menuconfig - https://telecom.altanai.com/2018/06/06/opensips/
@@ -55,6 +57,8 @@ note : every change in cfg requires server restart
 ## opensips commands 
 
 using version 2.2.7 
+
+```text
 Usage: opensips -l address [-l address ...] [options]
 Options:
 -f file      Configuration file (default /etc/opensips/opensips.cfg)
@@ -85,23 +89,27 @@ Options:
 -g gid       Change gid 
 -P file      Create a pid file
 -G file      Create a pgid file
+```
 
 ## opensip routes
 
-Request route
-Branch route
-Failure route
-Reply route
-Local route
-Start up route
-Timer route
-Event route
-Error route
+- Request route
+- Branch route
+- Failure route
+- Reply route
+- Local route
+- Start up route
+- Timer route
+- Event route
+- Error route
 
 In addition to main route opensips can have multiple sub routes with names such as 
-route[name ] {
+
+```
+route[name] {
 ...
 }
+```
 
 ## opensipsctl
 
@@ -109,6 +117,7 @@ command line utility for opensips
 
 Existing commands:
 
+```text
  -- command 'start|stop|restart|trap'
 
  trap ............................... trap with gdb OpenSIPS processes
@@ -239,7 +248,7 @@ Existing commands:
  -- command 'fifo'
 
  fifo ............................... send raw FIFO command
-
+```
 
 Ref :
 

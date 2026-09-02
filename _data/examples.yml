@@ -1,0 +1,91 @@
+# Single source of truth for the site navigation and the landing page catalogue.
+# `path` is relative to the site root and must end with a slash.
+
+- name: Getting started
+  id: start
+  blurb: The smallest configurations that still answer SIP traffic.
+  items:
+    - title: Minimal configuration
+      path: minimal/
+      desc: The fewest modules and route lines needed for OpenSIPS to start and reply.
+    - title: Stateless proxy
+      path: stateless_server/
+      desc: Forwarding requests without keeping transaction state.
+
+- name: Route types
+  id: routes
+  blurb: OpenSIPS splits its logic across route blocks that fire at different points in a transaction.
+  items:
+    - title: Branch route
+      path: branch/
+      desc: Per-branch handling inside t_relay(), used for parallel and serial forking.
+    - title: Failure route
+      path: failure_handle/
+      desc: Reacting to negative replies and retrying towards another destination.
+    - title: Reply route
+      path: reply_handle/
+      desc: Inspecting and rewriting responses on their way back.
+    - title: Local route
+      path: local_route/
+      desc: Triggered for requests OpenSIPS generates itself rather than relays.
+    - title: Record route
+      path: record_route/
+      desc: Staying in the path of sequential in-dialog requests.
+    - title: Inbound and outbound flows
+      path: inbound_outbound_flow/
+      desc: Separating incoming from outgoing call legs across TCP and UDP.
+
+- name: Registration and users
+  id: users
+  blurb: Location storage and per-user services.
+  items:
+    - title: Registrar
+      path: registrar/
+      desc: Handling REGISTER and persisting contacts in user location.
+    - title: Speed dial
+      path: speeddial/
+      desc: Mapping short numbers to full SIP URIs.
+
+- name: Proxying and scaling
+  id: scaling
+  blurb: Distributing traffic and sitting at the border of the network.
+  items:
+    - title: Load balancer
+      path: opensips_load_balancer/
+      desc: Spreading calls across a pool of destinations by load.
+    - title: Session border controller
+      path: opensips_sbc/
+      desc: Paired inbound and outbound SBC configurations with an address table.
+    - title: Proxy with accounting
+      path: opensips_proxy_accounting/
+      desc: A full proxy configuration on 2.2.7 with CDR accounting.
+
+- name: Media
+  id: media
+  blurb: Relaying RTP between endpoints.
+  items:
+    - title: RTPProxy
+      path: rtpproxy/
+      desc: Media relay and SDP rewriting through RTPProxy.
+
+- name: Security and traffic control
+  id: security
+  blurb: Deciding who may call, how often, and spotting abuse.
+  items:
+    - title: Permission control
+      path: permissioncontrol/
+      desc: Allowing or denying requests from known address groups.
+    - title: Fraud detection
+      path: fraud_detection/
+      desc: Watching call patterns for fraudulent behaviour.
+    - title: Rate limiting over REST
+      path: rate_limiter_accounts/
+      desc: Deferring per-account call rate decisions to an external API with rest_client.
+
+- name: Data stores
+  id: db
+  blurb: Caching and persisting state outside the process.
+  items:
+    - title: Redis cache
+      path: rediscache_integration/
+      desc: Using cachedb_redis for shared, in-memory state.

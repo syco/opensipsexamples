@@ -1,0 +1,4 @@
+# Standalone notes that are not tied to a single example directory.
+- title: Installation
+  path: INSTALL.html
+  desc: Installing OpenSIPS from packages or source, and running menuconfig.
